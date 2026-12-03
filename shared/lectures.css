@@ -50,5 +50,5 @@ details.toc summary{cursor:pointer;font-weight:700;color:var(--accent)}
 .lbx-prev{left:8px}.lbx-next{right:8px}
 .lbx-nav:disabled{opacity:.25;cursor:default}
 @media (max-width:640px){.lbx-stage{padding:0 4px 8px}.lbx-nav{width:40px;height:56px;font-size:2rem;background:rgba(0,0,0,.45)}.lbx-prev{left:4px}.lbx-next{right:4px}}
-@media print{.lbx{display:none!important}}
+@media print{.lbx{display:none!important}.lpic img{max-height:150mm;width:auto;max-width:100%;display:block;margin:0 auto}}
 
