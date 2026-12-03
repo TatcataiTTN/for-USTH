@@ -123,7 +123,7 @@ Point at the figure: $d\vec l$ to the right, $\hat r$ from the element down to $
   r"""Bây giờ thay điện tích đơn lẻ bằng điện tích $dq$ trong một đoạn dây ngắn. Trong thời gian $dt$ các điện tích dịch chuyển $ds=v\,dt$, nên
 $$dq\,\vec v=dq\,\frac{d\vec l}{dt}=i\,d\vec l,$$
 đó là **phần tử dòng điện**: $d\vec l$ có độ dài bằng đoạn dây và hướng theo chiều dòng điện. Thay $q\vec v\to i\,d\vec l$:
-$$d\vec B=\frac{\mu_0}{4\pi}\frac{i\,d\vec l\times\hat r}{r^2},\qquad \vec B=\frac{\mu_0}{4\pi}\int\frac{i\,d\vec l\times\hat r}{r^2}\quad\text{(định luật Biot–Savart).}$$
+$$d\vec B=\frac{\mu_0}{4\pi}\frac{i\,d\vec l\times\hat r}{r^2},\qquad \vec B=\frac{\mu_0}{4\pi}\int\frac{i\,d\vec l\times\hat r}{r^2}\quad\text{(Biot-Savart)}.$$
 Chỉ vào hình: $d\vec l$ hướng sang phải, $\hat r$ đi từ phần tử xuống $P$, nên $d\vec l\times\hat r$ là $\otimes$, đúng như hình vẽ. Ba tính chất cần nhớ: $d\vec B$ vuông góc với cả $d\vec l$ và $\hat r$; $dB\propto\sin\theta$, nên các phần tử nằm trên đường thẳng đi qua $P$ không đóng góp gì; và tích phân là tổng **vectơ**, nên phải dùng thành phần và tính đối xứng trước khi tích phân.""", 3,
   why=(r"""The Biot–Savart law is the general tool for any current shape (finite segments, arcs, loops); exam problems on arcs and hairpins are solved element by element with it.""",
        r"""Định luật Biot–Savart là công cụ tổng quát cho mọi hình dạng dòng điện (đoạn hữu hạn, cung tròn, vòng dây); các bài thi về cung tròn và dây hình kẹp tóc được giải từng phần tử bằng nó."""),
@@ -197,7 +197,7 @@ $\theta$ **must be in radians**. Two notes on the slide: the line "$\vec B$ at P
   r"""Dây gồm ba phần: đoạn thẳng $A'A$ (1), cung $AC$ bán kính $R$ và góc $\theta$ (2), đoạn thẳng $CC'$ (3). Cả hai đoạn thẳng đều nằm dọc theo bán kính đi qua $O$, nên trên chúng $d\vec l$ song song hoặc ngược chiều với $\hat r$ và $d\vec l\times\hat r=0$: **các đoạn thẳng không đóng góp gì tại $O$**.
 
 Trên cung, mọi phần tử đều cách $O$ cùng một khoảng $R$ và vuông góc với $\hat r$, với $dl=R\,d\theta$. Dòng điện chạy xuống dọc theo cung (cùng chiều kim đồng hồ như hình vẽ), nên $d\vec l\times\hat r=R\,d\theta\,(-\hat k)$ với mọi phần tử và các đóng góp cộng lại:
-$$\vec B=\int_0^{\theta}\frac{\mu_0}{4\pi}\frac{i\,d\theta}{R}(-\hat k)=\frac{\mu_0 i\theta}{4\pi R}(-\hat k),\qquad \text{cả vòng tròn } (\theta=2\pi):\ B=\frac{\mu_0 i}{2R}.$$
+$$\vec B=\int_0^{\theta}\frac{\mu_0}{4\pi}\frac{i\,d\theta}{R}(-\hat k)=\frac{\mu_0 i\theta}{4\pi R}(-\hat k),\qquad \text{full circle } (\theta=2\pi):\ B=\frac{\mu_0 i}{2R}.$$
 $\theta$ **phải tính bằng radian**. Hai lưu ý về slide: dòng "$\vec B$ tại P theo chiều $\hat k$" được chép lại từ Ví dụ 1; ở đây điểm khảo sát là $O$ và từ trường theo $-\hat k$ (vào trang), đúng như công thức cuối cùng trên slide. Và "$\sin\theta$" trong dòng tích có hướng là sin của góc $90^\circ$ giữa $d\vec l$ và $\hat r$ (bằng 1), không phải của góc cung $\theta$.""", 3,
   why=(r"""Arc-plus-straight-lead circuits (semicircles, quarter circles, hairpins) are a favourite final-exam problem; the key steps are "radial leads give zero" and "angle in radians".""",
        r"""Mạch gồm cung tròn và đoạn thẳng (nửa vòng tròn, một phần tư vòng, dây kẹp tóc) là dạng bài thi cuối kỳ được ưa chuộng; các bước then chốt là "đoạn thẳng hướng tâm cho không" và "góc tính bằng radian"."""),
@@ -268,7 +268,7 @@ S(32, ("Gauss' law for magnetism", "Định luật Gauss cho từ trường"),
 $$\Phi_B=\oint\vec B\cdot d\vec A=0\quad\text{for every closed surface.}$$
 Magnetic field lines have no beginning and no end: they close on themselves (circles around a wire, lines through a loop, lines that continue inside a bar magnet from S to N). The physical reason: **there is no magnetic monopole**, no isolated N or S "charge"; cut a magnet in two and you get two smaller magnets, each with N and S. Practical use: for any closed surface, the flux going in equals the flux going out, so the flux through one face can be found from the others. Unit of flux: weber, $1\ \text{Wb}=1\ \text{T}\cdot\text{m}^2$. (The slide writes $\vec E\,d\vec A$; read it as the dot product $\vec E\cdot d\vec A$ with the outward normal.)""",
   r"""So sánh hai định luật thông lượng. Với $\vec E$ (Chương 3): $\Phi_E=\oint\vec E\cdot d\vec A=\dfrac{1}{\varepsilon_0}\sum q_{in}$, vì đường sức điện bắt đầu ở điện tích dương và kết thúc ở điện tích âm. Với $\vec B$:
-$$\Phi_B=\oint\vec B\cdot d\vec A=0\quad\text{với mọi mặt kín.}$$
+$$\Phi_B=\oint\vec B\cdot d\vec A=0\quad(\text{closed surface}).$$
 Đường sức từ không có điểm đầu và điểm cuối: chúng tự khép kín (đường tròn quanh dây dẫn, đường đi qua vòng dây, đường tiếp tục bên trong nam châm thẳng từ S sang N). Lý do vật lý: **không tồn tại đơn cực từ**, không có "điện tích" N hay S riêng lẻ; cắt đôi một nam châm ta được hai nam châm nhỏ hơn, mỗi cái đều có N và S. Ứng dụng thực tế: với mọi mặt kín, từ thông đi vào bằng từ thông đi ra, nên có thể tìm từ thông qua một mặt từ các mặt còn lại. Đơn vị từ thông: weber, $1\ \text{Wb}=1\ \text{T}\cdot\text{m}^2$. (Slide viết $\vec E\,d\vec A$; hãy đọc là tích vô hướng $\vec E\cdot d\vec A$ với pháp tuyến hướng ra ngoài.)""", 3,
   why=(r"""This is one of Maxwell's four equations; in exams it appears as "find the flux through the missing face" and as the conceptual statement that magnetic field lines are closed.""",
        r"""Đây là một trong bốn phương trình Maxwell; trong đề thi nó xuất hiện dưới dạng "tìm từ thông qua mặt còn lại" và dưới dạng phát biểu khái niệm rằng đường sức từ là đường khép kín."""),
@@ -322,7 +322,7 @@ Method:
 
 Phương pháp:
 - **Bước 1:** chọn đường cong Ampère đi qua điểm cần tính sao cho trên từng phần của nó $B$ có độ lớn không đổi và $\vec B$ hoặc song song với $d\vec s$ (khi đó $\vec B\cdot d\vec s=B\,ds$) hoặc vuông góc (khi đó bằng $0$), hoặc $B=0$.
-- **Bước 2:** viết $\oint\vec B\cdot d\vec s=B\times(\text{độ dài các phần song song})$ và tính $i_{enc}$ có dấu; với dòng điện phân bố trên tiết diện, chỉ lấy phần nằm trong đường cong.
+- **Bước 2:** viết $\oint\vec B\cdot d\vec s=B\,L_\parallel$ ($L_\parallel$: tổng độ dài các phần song song với $\vec B$) và tính $i_{enc}$ có dấu; với dòng điện phân bố trên tiết diện, chỉ lấy phần nằm trong đường cong.
 - **Bước 3:** giải ra $B$, rồi xác định chiều bằng quy tắc bàn tay phải.""", 3,
   why=(r"""This three-step recipe is the same one used for Gauss' law in Chapter 3; examiners reward a correctly drawn Amperian loop and a correctly counted enclosed current even if the arithmetic slips.""",
        r"""Công thức ba bước này giống hệt cách dùng định luật Gauss ở Chương 3; người chấm cho điểm khi bạn vẽ đúng đường cong Ampère và tính đúng dòng điện bao, kể cả khi tính toán bị sai."""),

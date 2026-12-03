@@ -50,7 +50,7 @@ def _namespace():
          "def same(p, q):\n    return simplify(p - q) == 0\n"
          "def nlim(f, a, side=0, eps=1e-7):\n    g = lambdify(x, f, 'mpmath')\n    return g(a + side * eps) if side else (g(a - eps) + g(a + eps)) / 2\n", ns)
     exec("K_E = 8.9875517923e9\nEPS0 = 8.8541878128e-12\nE_CH = 1.602176634e-19\nM_E = 9.1093837015e-31\nM_P = 1.67262192369e-27\n"   # physics constants (SI) for the Physics II checks
-         "MU0 = 4e-7*3.141592653589793\nC_LIGHT = 2.99792458e8\nG_N = 6.674e-11\nN_A = 6.02214076e23\n"
+         "MU0 = 4e-7*3.141592653589793\nC_LIGHT = 2.99792458e8\nG_N = 6.674e-11\nN_A = 6.02214076e23\nR_GAS = 8.314462618\nK_B = 1.380649e-23\nG_ACC = 9.80665\n"
          "def rel(p, q, tol=1e-3):\n    p, q = N(p), N(q)\n    return abs(p - q) <= tol * abs(q)\n", ns)                          # relative closeness, for measured quantities
     exec("def nsol(aug):\n    A = aug[:, :-1]; r = A.rank()\n    return 0 if aug.rank() > r else (1 if r == A.shape[1] else oo)\n"          # number of solutions of [A|b]: 0, 1 or oo (rank test)
          "def is_ref(M):\n    last = -1; zero = False\n    for i in range(M.rows):\n        nz = [j for j in range(M.cols) if M[i, j] != 0]\n"

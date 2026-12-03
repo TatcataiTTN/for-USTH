@@ -14,6 +14,9 @@ P2A, P2B = "Physics-II_Part-A_Electrostatics.pdf", "Physics-II_Part-B_Magnetism.
 CATALOGUE = {
     "Calculus-1": ("cal", "Calculus-I_Lecture-%s.pdf", [("L01", 47), ("L02", 51), ("L03", 46), ("L04", 44), ("L05", 54), ("L06", 44), ("L07", 46), ("L08", 67), ("L09", 46), ("L10a", 19), ("L10b", 17), ("L11", 30), ("L12", 46)]),
     "Linear-Algebra": ("la", "Linear-Algebra_Lecture-%s.pdf", [("L1", 36), ("L2", 36), ("L3", 68), ("L4", 102), ("L5", 78), ("L6", 77), ("L7", 56)]),
+    "Physics-1": ("p1", None, [("L01", 45, 1, "Physics-I_Lecture-1_Kinematics.pdf"), ("L02", 42, 1, "Physics-I_Lecture-2-3_Dynamics.pdf"),     # L02: the 36-slide deck + the lecturer's 6-page handwritten note (slides 37-42)
+                               ("L03", 38, 1, "Physics-I_Lecture-4_Work-Energy-Momentum.pdf"), ("L04", 22, 1, "Physics-I_Lecture-5_Circular-Motion-Rigid-Bodies.pdf"),
+                               ("L05", 59, 1, "Physics-I_Thermodynamics-Part-I.pdf"), ("L06", 77, 1, "Physics-I_Thermodynamics-Part-II.pdf"), ("L07", 37, 1, "Physics-I_Thermodynamics-Part-III.pdf")]),
     "Physics-2": ("p2", None, [("L01", 25, 1, P2A), ("L02", 40, 26, P2A), ("L03", 30, 66, P2A), ("L04", 31, 96, P2A),
                                ("L05", 23, 1, P2B), ("L06", 17, 24, P2B), ("L07", 12, 41, P2B),
                                ("L08", 43, 1, "Physics-II_Optics-1_Nature-and-Propagation-of-Light.pdf"), ("L09", 34, 1, "Physics-II_Optics-2_Geometric-Optics.pdf"),
