@@ -137,7 +137,7 @@ def check_page(d, course, lid, mobile):
         d.execute_script("document.getElementById('solall').click()")
     return n
 
-for course in [c for c in ("Calculus-1", "Linear-Algebra") if not os.environ.get("ONLY") or c in os.environ["ONLY"].split(",")]:
+for course in [c for c in ("Calculus-1", "Linear-Algebra", "Physics-2") if not os.environ.get("ONLY") or c in os.environ["ONLY"].split(",")]:
     pages = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, course, "lectures", "L*.html")))
     listed = list(pages)                                  # the index must list every lecture page even when LECTURES narrows the page checks
     if os.environ.get("LECTURES"):

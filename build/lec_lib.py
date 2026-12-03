@@ -11,8 +11,10 @@ def S(n, title, en, vi, v=2, why=None, ex=()):
     return dict(n=n, t=tuple(title), en=en.strip(), vi=vi.strip(), v=v, why=tuple(why) if why else None, ex=list(ex))
 
 def E(q, qv, ans, sol, solv, chk=None):
-    """Exercise: statement (EN, VI), answer in LaTeX, solution (EN, VI) and chk = sympy expression(s) that must evaluate to True (None = conceptual, no check)."""
-    return dict(q=q.strip(), qv=qv.strip(), a=ans.strip(), s=sol.strip(), sv=solv.strip(), chk=chk)
+    """Exercise: statement (EN, VI), answer in LaTeX (one string, or (EN, VI) when it has words), solution (EN, VI) and chk = sympy expression(s) that must evaluate to True (None = conceptual, no check)."""
+    a = tuple(x.strip() for x in ans) if isinstance(ans, (tuple, list)) else ans.strip()
+    assert not isinstance(a, tuple) or (len(a) == 2 and all(a)), "answer: one string or (English, Vietnamese)"
+    return dict(q=q.strip(), qv=qv.strip(), a=a, s=sol.strip(), sv=solv.strip(), chk=chk)
 
 # ---------------------------------------------------------------- text
 _MATH = re.compile(r"\$\$.*?\$\$|\$.*?\$", re.S)
@@ -47,6 +49,9 @@ def _namespace():
     exec("def close(p, q, tol=1e-6):\n    return abs(N(p) - N(q)) < tol\n"
          "def same(p, q):\n    return simplify(p - q) == 0\n"
          "def nlim(f, a, side=0, eps=1e-7):\n    g = lambdify(x, f, 'mpmath')\n    return g(a + side * eps) if side else (g(a - eps) + g(a + eps)) / 2\n", ns)
+    exec("K_E = 8.9875517923e9\nEPS0 = 8.8541878128e-12\nE_CH = 1.602176634e-19\nM_E = 9.1093837015e-31\nM_P = 1.67262192369e-27\n"   # physics constants (SI) for the Physics II checks
+         "MU0 = 4e-7*3.141592653589793\nC_LIGHT = 2.99792458e8\nG_N = 6.674e-11\nN_A = 6.02214076e23\n"
+         "def rel(p, q, tol=1e-3):\n    p, q = N(p), N(q)\n    return abs(p - q) <= tol * abs(q)\n", ns)                          # relative closeness, for measured quantities
     exec("def nsol(aug):\n    A = aug[:, :-1]; r = A.rank()\n    return 0 if aug.rank() > r else (1 if r == A.shape[1] else oo)\n"          # number of solutions of [A|b]: 0, 1 or oo (rank test)
          "def is_ref(M):\n    last = -1; zero = False\n    for i in range(M.rows):\n        nz = [j for j in range(M.cols) if M[i, j] != 0]\n"
          "        if not nz:\n            zero = True; continue\n        if zero or M[i, nz[0]] != 1 or nz[0] <= last:\n            return False\n        last = nz[0]\n    return True\n"
@@ -85,6 +90,6 @@ def run_check(e, where):
         if not ok:
             raise AssertionError("%s: check FAILED: %s\n  exercise: %s" % (where, expr, e["q"][:90]))
         passed.add(key); new = True
-    if new:
+    if new and not os.environ.get("USTM_NOCACHE"):                 # several authors checking at once must not write the cache together
         json.dump(sorted(passed), open(_CACHE_FILE, "w"))
     return True

@@ -1,6 +1,7 @@
 /* Lecture walkthrough pages: original slide + bilingual script cards. Language is chosen with <html data-lang="en|vi|both">. */
 html[data-lang="en"] .l-vi,html[data-lang="en"] .l-sep,html[data-lang="en"] .sc.vi{display:none}
 html[data-lang="vi"] .l-en,html[data-lang="vi"] .l-sep,html[data-lang="vi"] .sc.en{display:none}
+h1 .l-en+.l-vi,.card b .l-en+.l-vi{display:block}
 .lslide{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:16px 0;padding:12px 14px;scroll-margin-top:84px}
 .lhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
 .lhead .num{font-weight:800;color:var(--red);white-space:nowrap}
