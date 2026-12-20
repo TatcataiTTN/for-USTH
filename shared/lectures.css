@@ -30,8 +30,17 @@ html[data-split="side"] details:has(>.sc.en):has(>.sc.vi)>:not(.sc){flex-basis:1
 .lhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
 .lhead .num{font-weight:800;color:var(--red);white-space:nowrap}
 .lhead h3{margin:0;font-size:1.08rem;flex:1 1 220px}
-.lvl{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 10px;border:1px solid var(--border);white-space:nowrap}
+.lvl{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 10px;border:1px solid var(--border);white-space:nowrap;max-width:100%}
+/* On the lectures index cards the EN+VI priority label ("Core -- study first * NN% core * Cot loi...")
+   is much longer than the per-slide badge ("** Important") this class also serves -- let it wrap there
+   instead of overflowing past the card edge into the next card. */
+.card .lvl{white-space:normal;border-radius:10px}
 .lvl.v3{background:var(--red);border-color:var(--red);color:#fff}.lvl.v2{background:var(--navy);border-color:var(--navy);color:#fff}.lvl.v1{background:var(--code);color:var(--muted)}
+/* Pre-existing bug, just more visible now that the badge wraps instead of overflowing off-card:
+   ".card span{color:var(--muted)}" in core.css also matches the .l-en/.l-vi spans nested inside this
+   badge, overriding its white text on red/navy with low-contrast grey. Force them back to the badge's
+   own color (needs the 2-class specificity of ".lvl .l-en" to beat ".card span"'s). */
+.lvl .l-en,.lvl .l-vi{color:inherit}
 .legend{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.9rem}
 .lgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
 .lpic{display:block;position:sticky;top:84px}
