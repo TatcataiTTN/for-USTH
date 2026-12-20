@@ -7,8 +7,7 @@ h1 .l-en+.l-vi,.card b .l-en+.l-vi{display:block}
 html[data-split="side"] *:has(>.sc.en):has(>.sc.vi){display:flex;flex-wrap:wrap;column-gap:14px}
 html[data-split="side"] *:has(>.sc.en):has(>.sc.vi)>.sc{flex:1 1 280px;min-width:0}
 html[data-split="side"] *:has(>.sc.en):has(>.sc.vi)>:not(.sc){flex-basis:100%}
-.langfab button.only-both{display:none}
-html[data-lang="both"] .langfab button.only-both{display:inline-flex;align-items:center;gap:3px}
+.langfab button.only-both{display:inline-flex;align-items:center;gap:3px}
 @media (max-width:860px){html[data-split="side"] *:has(>.sc.en):has(>.sc.vi)>.sc{flex-basis:100%}}
 .lslide{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:16px 0;padding:12px 14px;scroll-margin-top:84px}
 .lhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}

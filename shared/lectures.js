@@ -121,9 +121,15 @@ document.addEventListener('DOMContentLoaded', function(){
   applyOrder(root.getAttribute('data-order') || 'en-vi');
   markExtra();
   var sb = document.getElementById('splitfab');
-  if(sb) sb.addEventListener('click', function(){ setSplit(root.getAttribute('data-split') === 'side' ? 'stack' : 'side'); });
+  if(sb) sb.addEventListener('click', function(){
+    if(root.getAttribute('data-lang') !== 'both') setLang('both');   // these only show something once both languages are on screen
+    setSplit(root.getAttribute('data-split') === 'side' ? 'stack' : 'side');
+  });
   var ob = document.getElementById('orderfab');
-  if(ob) ob.addEventListener('click', function(){ setOrder(root.getAttribute('data-order') === 'vi-en' ? 'en-vi' : 'vi-en'); });
+  if(ob) ob.addEventListener('click', function(){
+    if(root.getAttribute('data-lang') !== 'both') setLang('both');
+    setOrder(root.getAttribute('data-order') === 'vi-en' ? 'en-vi' : 'vi-en');
+  });
   var all = document.getElementById('solall');
   if(all) all.addEventListener('click', function(){ openAll(sols().some(function(d){ return !d.open; })); });
 });
