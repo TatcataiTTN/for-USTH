@@ -15,6 +15,34 @@ function setLang(lang){
 function sols(){ return [].slice.call(document.querySelectorAll('details.sol')); }
 function openAll(open){ sols().forEach(function(d){ if(open) d.setAttribute('open', ''); else d.removeAttribute('open'); }); }
 
+/* ---- EN+VI layout: side by side vs stacked (data-split), and which language comes first (data-order) ---- */
+function markExtra(){
+  var split = root.getAttribute('data-split'), order = root.getAttribute('data-order');
+  var sb = document.getElementById('splitfab'); if(sb) sb.classList.toggle('on', split === 'side');
+  var ob = document.getElementById('orderfab'); if(ob) ob.classList.toggle('on', order === 'vi-en');
+}
+function setSplit(v){
+  root.setAttribute('data-split', v);
+  try{ localStorage.setItem('ustm:split', JSON.stringify(v)); }catch(e){}
+  markExtra();
+}
+/* Reorders the real DOM (not just CSS), so every EN+VI pair on the page -- main narration, "why" box,
+   exercise, solution -- flips together, in both the stacked and the side-by-side layout. */
+function applyOrder(order){
+  [].forEach.call(document.querySelectorAll('.sc.en'), function(en){
+    var next = en.nextElementSibling, prev = en.previousElementSibling;
+    var vi = (next && next.classList.contains('vi')) ? next : ((prev && prev.classList.contains('vi')) ? prev : null);
+    if(!vi) return;
+    if(order === 'vi-en') en.parentNode.insertBefore(vi, en); else en.parentNode.insertBefore(en, vi);
+  });
+}
+function setOrder(v){
+  root.setAttribute('data-order', v);
+  try{ localStorage.setItem('ustm:order', JSON.stringify(v)); }catch(e){}
+  applyOrder(v);
+  markExtra();
+}
+
 
 /* ---- slide viewer ---- */
 function initViewer(){
@@ -90,6 +118,12 @@ document.addEventListener('DOMContentLoaded', function(){
   [].forEach.call(document.querySelectorAll('[data-lang-set]'), function(b){
     b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang-set')); });
   });
+  applyOrder(root.getAttribute('data-order') || 'en-vi');
+  markExtra();
+  var sb = document.getElementById('splitfab');
+  if(sb) sb.addEventListener('click', function(){ setSplit(root.getAttribute('data-split') === 'side' ? 'stack' : 'side'); });
+  var ob = document.getElementById('orderfab');
+  if(ob) ob.addEventListener('click', function(){ setOrder(root.getAttribute('data-order') === 'vi-en' ? 'en-vi' : 'vi-en'); });
   var all = document.getElementById('solall');
   if(all) all.addEventListener('click', function(){ openAll(sols().some(function(d){ return !d.open; })); });
 });
