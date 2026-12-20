@@ -2,6 +2,12 @@
 html[data-lang="en"] .l-vi,html[data-lang="en"] .l-sep,html[data-lang="en"] .sc.vi{display:none}
 html[data-lang="vi"] .l-en,html[data-lang="vi"] .l-sep,html[data-lang="vi"] .sc.en{display:none}
 h1 .l-en+.l-vi,.card b .l-en+.l-vi{display:block}
+/* Site-wide bug: bi(en,vi,false) (no ".l-sep" dot) relies on the block-display rule above for a clean line
+   break, but that only covers <h1> and ".card b" -- every other context (h2/h3 section headers, badges,
+   small labels like "N exercises") showed EN and VI text jammed together with no space at all in EN+VI
+   mode. Give every such pair a dot UNLESS it already gets the clean line break above. */
+.l-en+.l-vi::before{content:" · "}
+h1 .l-en+.l-vi::before,.card b .l-en+.l-vi::before{content:""}
 /* EN+VI mode only: side-by-side layout (data-split) and which language comes first (data-order, swaps the real DOM order via JS).
    ":has()" finds every block that directly holds an EN+VI pair (main narration, "why" box, exercise, solution) with no class list to keep in sync. */
 html[data-split="side"] *:not(details):has(>.sc.en):has(>.sc.vi){display:flex;flex-wrap:wrap;column-gap:14px}
